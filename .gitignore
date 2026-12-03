@@ -1,0 +1,34 @@
+# Python environments and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+*.egg-info/
+
+# Generated build files and Android signing keys
+/.buildozer/
+/.gradle/
+/build/
+/dist/
+/bin/
+*.apk
+*.aab
+*.idsig
+*.keystore
+*.jks
+local.properties
+
+# Local configuration and editor files
+.env
+.env.*
+!.env.example
+/.vscode/
+/.idea/
+.DS_Store
+Thumbs.db

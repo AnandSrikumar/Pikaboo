@@ -1,0 +1,19 @@
+{
+    "assets": {
+        "path": "assets",
+        "symbols": [
+            "apple.webp",
+            "banana.png",
+            "chips.jpg",
+            "chocolate.webp",
+            "donut.jpg",
+            "orange.webp",
+            "pizza.png",
+            "watermelon.webp"
+        ]
+    },
+    "grid": {
+        "rows": 2,
+        "cols": 3
+    }
+}

@@ -1,0 +1,238 @@
+#:kivy 2.3.1
+#:import rgba kivy.utils.get_color_from_hex
+
+<Action>:
+    size_hint_y: None
+    height: dp(52)
+    canvas.before:
+        Color:
+            rgba: root.fill
+        RoundedRectangle:
+            pos: self.pos
+            size: self.size
+            radius: [dp(17)]
+    Label:
+        text: root.text
+        color: root.ink
+        opacity: 0.68 if root.state == "down" else 1
+        font_size: sp(19)
+        bold: True
+
+<Tile>:
+    canvas.before:
+        Color:
+            rgba: rgba("#DAD1E9")
+        RoundedRectangle:
+            pos: self.x, self.y - dp(3)
+            size: self.size
+            radius: [dp(14)]
+        Color:
+            rgba: root.fill
+        RoundedRectangle:
+            pos: self.pos
+            size: self.size
+            radius: [dp(14)]
+        Color:
+            rgba: (0.83, 0.79, 1, 0.32) if root.face == "hidden" else (0, 0, 0, 0)
+        Ellipse:
+            pos: self.center_x - self.width * .29, self.center_y - self.width * .29
+            size: self.width * .58, self.width * .58
+    Label:
+        text: "?"
+        pos_hint: {"center_x": .5, "center_y": .5}
+        opacity: (0.7 if root.state == "down" else 1) if root.face == "hidden" else 0
+        color: rgba("#FFFFFF")
+        font_size: root.width * .36
+        bold: True
+    Image:
+        source: root.picture
+        fit_mode: "contain"
+        opacity: root.reveal
+        size_hint: .82, .82
+        pos_hint: {"center_x": .5, "center_y": .5}
+
+<PikabooTitle@Label>:
+    color: rgba("#32245C")
+    bold: True
+    font_size: min(sp(58), self.width * .18)
+
+<Caption@Label>:
+    color: rgba("#514571")
+    bold: True
+    font_size: sp(17)
+
+<HeroArt@Image>:
+    fit_mode: "contain"
+    canvas.before:
+        Color:
+            rgba: rgba("#F7DDF0")
+        Ellipse:
+            size: min(self.width, self.height) * .96, min(self.width, self.height) * .96
+            pos: self.center_x - min(self.width, self.height) * .48, self.center_y - min(self.width, self.height) * .48
+
+<PikabooScreen@Screen>:
+    canvas.before:
+        Color:
+            rgba: rgba("#F6EFFC")
+        Rectangle:
+            pos: self.pos
+            size: self.size
+        Color:
+            rgba: rgba("#EDE3FC")
+        Ellipse:
+            size: self.width * .65, self.width * .65
+            pos: self.x - self.width * .35, self.top - self.width * .37
+        Color:
+            rgba: rgba("#FFE9EA")
+        Ellipse:
+            size: self.width * .55, self.width * .55
+            pos: self.right - self.width * .29, self.y - self.width * .28
+
+<GameScreen,VictoryScreen>:
+    canvas.before:
+        Color:
+            rgba: rgba("#F6EFFC")
+        Rectangle:
+            pos: self.pos
+            size: self.size
+
+<GameScreen>:
+    BoxLayout:
+        orientation: "vertical"
+        padding: dp(18), dp(12)
+        spacing: dp(10)
+        size_hint_x: None
+        width: min(root.width, dp(570))
+        pos_hint: {"center_x": .5}
+        PikabooTitle:
+            text: "Pikaboo"
+            size_hint_y: None
+            height: dp(48)
+            font_size: sp(34)
+        BoxLayout:
+            size_hint_y: None
+            height: dp(42)
+            canvas.before:
+                Color:
+                    rgba: rgba("#FFFFFF")
+                RoundedRectangle:
+                    pos: self.pos
+                    size: self.size
+                    radius: [dp(13)]
+            Caption:
+                text: f"Moves  {root.moves}"
+            Caption:
+                text: f"Pairs  {root.pairs} / {root.total_pairs}"
+        AnchorLayout:
+            GridLayout:
+                id: grid
+                rows: root.rows
+                cols: root.cols
+                spacing: dp(8)
+                size_hint: None, None
+                width: min(self.parent.width, self.parent.height * root.cols / root.rows) if self.parent else 0
+                height: self.width * root.rows / root.cols
+        BoxLayout:
+            size_hint_y: None
+            height: dp(52)
+            spacing: dp(12)
+            Action:
+                text: "Home"
+                fill: rgba("#E6DBFA")
+                ink: rgba("#32245C")
+                on_release: app.home()
+            Action:
+                text: "Restart"
+                on_release: app.play()
+
+<VictoryScreen>:
+    BoxLayout:
+        orientation: "vertical"
+        size_hint_x: None
+        width: min(root.width - dp(40), dp(390))
+        pos_hint: {"center_x": .5}
+        spacing: dp(10)
+        padding: 0, dp(16)
+        Widget:
+        HeroArt:
+            source: app.art("donut.jpg")
+            size_hint_y: None
+            height: min(root.height * .25, dp(176)) * root.celebration
+            opacity: min(root.celebration, 1)
+        PikabooTitle:
+            text: "Great job!"
+            size_hint_y: None
+            height: dp(65)
+        Caption:
+            text: f"All pairs found in {root.moves} moves!"
+            size_hint_y: None
+            height: dp(32)
+        BoxLayout:
+            size_hint_y: None
+            height: dp(48)
+            spacing: dp(12)
+            Caption:
+                text: "Grid size"
+            Spinner:
+                id: grid_size
+                text: app.grid_size
+                values: app.grid_sizes
+                sync_height: True
+                font_size: sp(19)
+                bold: True
+                background_normal: ""
+                background_color: rgba("#E6DBFA")
+                color: rgba("#32245C")
+                on_text: app.grid_size = self.text
+        Action:
+            text: "Play Again"
+            on_release: app.play()
+        Action:
+            text: "Home"
+            fill: rgba("#E6DBFA")
+            ink: rgba("#32245C")
+            on_release: app.home()
+        Widget:
+
+ScreenManager:
+    PikabooScreen:
+        name: "home"
+        BoxLayout:
+            orientation: "vertical"
+            size_hint_x: None
+            width: min(self.parent.width - dp(40), dp(390)) if self.parent else dp(300)
+            pos_hint: {"center_x": .5}
+            spacing: dp(12)
+            padding: 0, dp(14)
+            Widget:
+            BoxLayout:
+                size_hint_y: None
+                height: min(self.parent.height * .24, dp(170)) if self.parent else dp(100)
+                HeroArt:
+                    source: app.art("apple.webp")
+                HeroArt:
+                    source: app.art("pizza.png")
+                HeroArt:
+                    source: app.art("watermelon.webp")
+            PikabooTitle:
+                text: "Pikaboo"
+                size_hint_y: None
+                height: dp(70)
+            Caption:
+                text: "Find the matching treats!"
+                size_hint_y: None
+                height: dp(34)
+            Action:
+                text: "Play"
+                height: dp(62)
+                on_release: app.play()
+            Action:
+                text: "Music on" if app.music_on else "Music off"
+                fill: rgba("#E6DBFA")
+                ink: rgba("#32245C")
+                on_release: app.toggle_music()
+            Widget:
+    GameScreen:
+        name: "game"
+    VictoryScreen:
+        name: "victory"
